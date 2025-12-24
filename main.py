@@ -1,4 +1,6 @@
 import requests
+import numpy as np
+
 
 # ==================================================
 # 1. OpenWeather API 기본 설정
@@ -60,6 +62,26 @@ def print_weather_info(weather_data):
 
 
 # ==================================================
+# 6. 온도 데이터 분석 함수 (Numpy 사용)
+# ==================================================
+def analyze_temperature(temp_list):
+    """
+    여러 온도 값이 들어있는 리스트를 받아
+    평균, 최대, 최소 온도를 계산하는 함수
+    """
+    temps = np.array(temp_list)
+
+    avg_temp = np.mean(temps)
+    max_temp = np.max(temps)
+    min_temp = np.min(temps)
+
+    print("온도 분석 결과")
+    print(f"평균 온도 : {avg_temp:.2f} °C")
+    print(f"최고 온도 : {max_temp:.2f} °C")
+    print(f"최저 온도 : {min_temp:.2f} °C")
+
+
+# ==================================================
 # 4. 프로그램 시작 지점
 # ==================================================
 def main():
@@ -71,7 +93,14 @@ def main():
         print("❌ 도시를 찾을 수 없거나 API Key에 문제가 있습니다.")
         return
 
+    # 현재 온도 추출
+    current_temp = weather_data["main"]["temp"]
+
+    # 온도 데이터를 리스트로 저장 (확장 고려)
+    temp_list = [current_temp]
+
     print_weather_info(weather_data)
+    analyze_temperature(temp_list)
 
 
 # ==================================================
