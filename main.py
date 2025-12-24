@@ -1,5 +1,6 @@
 import requests
 import numpy as np
+import matplotlib.pyplot as plt
 
 
 # ==================================================
@@ -82,6 +83,24 @@ def analyze_temperature(temp_list):
 
 
 # ==================================================
+# 7. 온도 변화 그래프 출력 함수 (Matplotlib 사용)
+# ==================================================
+def draw_temperature_graph(temp_list, city_name):
+    """
+    온도 리스트를 받아 간단한 선 그래프를 그리는 함수
+    """
+    x = range(len(temp_list))  # 0, 1, 2, ...
+
+    plt.figure()
+    plt.plot(x, temp_list, marker='o')
+    plt.title(f"{city_name} Temperature Change")
+    plt.xlabel("Data Index")
+    plt.ylabel("Temperature (°C)")
+    plt.grid(True)
+    plt.show()
+
+
+# ==================================================
 # 4. 프로그램 시작 지점
 # ==================================================
 def main():
@@ -101,6 +120,9 @@ def main():
 
     print_weather_info(weather_data)
     analyze_temperature(temp_list)
+    draw_temperature_graph(temp_list, city_name)
+
+
 
 
 # ==================================================
