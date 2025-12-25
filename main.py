@@ -104,25 +104,28 @@ def draw_temperature_graph(temp_list, city_name):
 # 4. 프로그램 시작 지점
 # ==================================================
 def main():
-    city_name = input("도시 이름을 입력하세요: ")
+    while True:
+        city_name = input("도시 이름을 입력하세요 (종료하려면 q): ")
 
-    weather_data = get_weather_data(city_name)
+        if city_name.lower() == 'q':
+            print("프로그램을 종료합니다.")
+            break
 
-    if weather_data is None:
-        print("❌ 도시를 찾을 수 없거나 API Key에 문제가 있습니다.")
-        return
+        weather_data = get_weather_data(city_name)
 
-    # 현재 온도 추출
-    current_temp = weather_data["main"]["temp"]
+        if weather_data is None:
+            print("❌ 도시를 찾을 수 없거나 API Key에 문제가 있습니다.")
+            continue
 
-    # 온도 데이터를 리스트로 저장 (확장 고려)
-    temp_list = [current_temp]
+        # 현재 온도 추출
+        current_temp = weather_data["main"]["temp"]
 
-    print_weather_info(weather_data)
-    analyze_temperature(temp_list)
-    draw_temperature_graph(temp_list, city_name)
+        # 온도 데이터를 리스트로 저장
+        temp_list = [current_temp]
 
-
+        print_weather_info(weather_data)
+        analyze_temperature(temp_list)
+        draw_temperature_graph(temp_list, city_name)
 
 
 # ==================================================
